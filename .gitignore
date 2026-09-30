@@ -1,8 +1,10 @@
 __pycache__/
 xpuTest.py
-dataset/
+dataset/images/
+dataset/labels/
 .venv/
 xpuCheck.py
 utcDetector.weights.h5
 runs/
 yolo26n.pt
+yolo26n_openvino_model/
