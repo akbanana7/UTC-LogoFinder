@@ -9,7 +9,7 @@ def trainModel():
     model = YOLO("yolo26n.pt")
     model.train(
         data="data.yaml",
-        epochs=80,
+        epochs=75,
         imgsz=640,
         batch=8,
         device=device,

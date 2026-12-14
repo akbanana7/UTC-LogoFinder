@@ -4,13 +4,29 @@ import numpy as np
 from ultralytics import YOLO
 import os
 
-inputDir = Path("images/input")
-outputDir = Path("images/output")
+inputDir = Path("images/main") # Change this path to choose where it gets the pictures from
+outputDir = Path("images/train") # Change this path to choose the output directory (for images). -- CHANGE BETWEEN "train" AND "output" TO SUIT NEEDS
 labelDir = Path("images/finish")  # Change this path to choose the label directory.
 
 outputDir.mkdir(exist_ok=True)
 labelDir.mkdir(parents=True, exist_ok=True)
 
+
+
+# Init
+for path in outputDir.iterdir():
+    if path.is_file():
+        path.unlink()
+
+for path in labelDir.iterdir():
+    if path.is_file():
+        path.unlink()
+
+# Edit this string to set the contents of labels.txt.
+labelsText = "Edit this string"
+(labelDir / "labels.txt").write_text("UTC")
+
+# Start
 for imagePath in inputDir.glob("*.jpg"):
     with Image.open(imagePath) as img:
         processed = ImageOps.pad(
